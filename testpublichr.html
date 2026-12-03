@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행정안전부 보도자료 | 공무원 인사교류 활성화 및 채용제도 개선 입법예고</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F7F3EB;
+      --bg-sage: #C8D3C5;
+      --bg-sage-light: #E4EAE2;
+      --primary-green: #3B5849;
+      --primary-green-dark: #2A4035;
+      --accent-orange: #DF743A;
+      --accent-orange-hover: #C8622B;
+      --text-dark: #222624;
+      --text-muted: #525B56;
+      --border-soft: #DCE2D9;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* 상단 기관 헤더 */
+    .gov-bar {
+      background-color: var(--primary-green);
+      color: var(--white);
+      font-size: 0.875rem;
+      padding: 10px 20px;
+    }
+
+    .gov-bar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gov-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .gov-emblem {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-cream);
+      color: var(--primary-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .gov-meta {
+      opacity: 0.9;
+      font-size: 0.82rem;
+    }
+
+    /* 메인 히어로 영역 */
+    .hero-wrapper {
+      background: linear-gradient(115deg, var(--bg-cream) 62%, var(--bg-sage) 62%);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 56px 20px 64px;
+    }
+
+    .hero-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge-primary {
+      background-color: var(--primary-green);
+      color: var(--white);
+    }
+
+    .badge-accent {
+      background-color: var(--accent-orange);
+      color: var(--white);
+    }
+
+    h1 {
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-dark);
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--accent-orange);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-orange-hover);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--primary-green);
+      border: 1.5px solid var(--primary-green);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-green);
+      color: var(--white);
+    }
+
+    /* 우측 핵심 요약 카드 (공공 인포그래픽 스타일) */
+    .summary-card {
+      background-color: var(--primary-green);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 30px 28px;
+      box-shadow: 0 14px 30px rgba(42, 64, 53, 0.14);
+    }
+
+    .summary-card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--bg-sage);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-stat-item {
+      background-color: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid var(--accent-orange);
+      padding: 13px 16px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .summary-stat-label {
+      font-size: 0.82rem;
+      color: var(--bg-sage-light);
+      margin-bottom: 2px;
+    }
+
+    .summary-stat-value {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* 본문 컨테이너 */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* 배경 설명 박스 */
+    .intro-box {
+      background-color: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      color: var(--text-dark);
+      font-size: 0.98rem;
+    }
+
+    /* 2개 주요 섹션 그리드 */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .policy-section {
+      background-color: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 6px 20px rgba(59, 88, 73, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-header {
+      border-bottom: 2px solid var(--bg-sage-light);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* 핵심 내용 목록 (<ul>) */
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--primary-green);
+    }
+
+    .policy-list li strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--primary-green-dark);
+      margin-bottom: 3px;
+    }
+
+    .highlight-text {
+      color: var(--accent-orange-hover);
+      font-weight: 700;
+    }
+
+    /* 장관 인용구 (<blockquote>) */
+    .quote-section {
+      background-color: var(--bg-sage-light);
+      border-left: 6px solid var(--primary-green);
+      border-radius: 0 20px 20px 0;
+      padding: 32px 34px;
+      margin-bottom: 44px;
+    }
+
+    blockquote {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .quote-author {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary-green);
+    }
+
+    /* 시행 일정 및 국민 의견 제출 안내 */
+    .schedule-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 30px 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .schedule-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 10px;
+    }
+
+    .schedule-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .schedule-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--bg-cream);
+      padding: 18px 20px;
+      border-radius: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      border-bottom: 1px dashed var(--border-soft);
+      padding-bottom: 8px;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .step-label {
+      font-weight: 600;
+      color: var(--primary-green);
+    }
+
+    .step-date {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* 푸터 */
+    footer {
+      background-color: var(--primary-green-dark);
+      color: var(--bg-sage-light);
+      padding: 28px 20px;
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 반응형 처리 */
+    @media (max-width: 860px) {
+      .hero-wrapper {
+        background: var(--bg-cream);
+      }
+      .hero-container,
+      .policy-grid,
+      .schedule-card {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 기관 안내 바 -->
+  <div class="gov-bar">
+    <div class="gov-bar-inner">
+      <div class="gov-brand">
+        <span class="gov-emblem">행안</span>
+        <span>행정안전부 지방인사제도과</span>
+      </div>
+      <div class="gov-meta">입법예고 기간 : 2026. 5. 11.(월) ~ 6. 10.(수)</div>
+    </div>
+  </div>
+
+  <!-- 페이지 상단 보도자료 제목(H1) 및 핵심 요약 -->
+  <header class="hero-wrapper">
+    <div class="hero-container">
+      <div>
+        <div class="badge-group">
+          <span class="badge badge-primary">보도자료</span>
+          <span class="badge badge-accent">「지방공무원 임용령」·「지방공무원 평정규칙」 개정안</span>
+        </div>
+        <h1>공무원 인사교류 활성화 및<br>채용제도 개선 입법예고</h1>
+        <p class="hero-lead">
+          중앙부처·지방정부·민간기업 간 벽을 허무는 ‘프로젝트 기반 인사교류’ 참여자에게 파격적인 승진·평가 인센티브를 부여하고, 수험생 부담 완화 및 취약 청년의 공직 진출 기회를 넓힙니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#incentive-section" class="btn-primary">핵심 개편내용 보기</a>
+          <a href="#schedule-section" class="btn-secondary">입법예고 일정 안내</a>
+        </div>
+      </div>
+
+      <aside class="summary-card" aria-label="핵심 변경사항 요약">
+        <div class="summary-card-title">■ 한눈에 보는 주요 개편사항</div>
+        <div class="summary-stat-list">
+          <div class="summary-stat-item">
+            <div class="summary-stat-label">핵심 인사교류 직위 · 민간기업 전담공무원</div>
+            <div class="summary-stat-value">승진 소요 연수 최대 1년 단축</div>
+          </div>
+          <div class="summary-stat-item">
+            <div class="summary-stat-label">1년 이상 우수 근무자 보상 강화</div>
+            <div class="summary-stat-value">특별승진 기회 및 근평 '우'·성과급 'A' 이상 보장</div>
+          </div>
+          <div class="summary-stat-item">
+            <div class="summary-stat-label">2027년부터 8급 공채 시험 개편</div>
+            <div class="summary-stat-value">한국사 과목 → 한국사능력검정시험(3급 이상) 대체</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- 본문 콘텐츠 -->
+  <main>
+    <div class="intro-box">
+      이번 개정안은 지난해 발표된 <strong>‘공직 역량 강화 태스크포스’</strong> 운영 성과를 법령에 반영한 것으로, 국책사업이나 지역 현안 대응을 위해 신설되는 <strong>‘핵심 인사교류’ 직위</strong> 근무자와 지역 투자 유치를 전담하는 <strong>‘민간기업 전담공무원’</strong>에게 실질적인 인센티브를 부여해 공직사회 경쟁력을 높이는 데 목적이 있습니다.
+    </div>
+
+    <!-- 2개 섹션 구분: ① 인사 인센티브, ② 채용제도 개선 내용 -->
+    <div class="policy-grid" id="incentive-section">
+      
+      <!-- 섹션 1: 인사 인센티브 -->
+      <section class="policy-section" aria-labelledby="section1-title">
+        <div class="section-header">
+          <span class="section-tag">SECTION 01 · 인사 인센티브</span>
+          <h2 id="section1-title">① 파격적인 승진·평가 인센티브</h2>
+          <p class="section-desc">핵심 인사교류 직위 및 민간기업 전담공무원에 대한 확실한 보상 체계 마련</p>
+        </div>
+        <ul class="policy-list">
+          <li>
+            <strong>승진 소요 연수 단축</strong>
+            핵심 인사교류 직위 또는 민간기업 전담공무원으로 근무할 경우, 해당 직위 교류 기간의 절반을 <span class="highlight-text">최대 1년 범위 내</span>에서 승진 소요 연수에서 감면합니다.
+          </li>
+          <li>
+            <strong>특별승진 기회 부여</strong>
+            해당 직위에서 <span class="highlight-text">1년 이상 근무</span>하며 우수한 성과를 낸 공무원에게는 특별승진의 기회를 부여합니다.
+          </li>
+          <li>
+            <strong>대우공무원 혜택 확대</strong>
+            기존 인사교류자에게만 적용되던 ‘대우공무원 산정 시 교류 기간 경력 100% 단축’ 혜택을 <span class="highlight-text">민간기업 전담공무원</span>에게도 동일하게 확대 적용합니다.
+          </li>
+          <li>
+            <strong>평가·성과급 의무 보장</strong>
+            일반 공무원과 평정 단위를 분리해 근무성적평정 최소 <span class="highlight-text">‘우’ 등급</span>, 성과급 최소 <span class="highlight-text">‘A’ 등급</span>을 의무 보장하며, 최상위 우수 성과자에게는 특별성과가산금도 지급할 수 있는 근거를 마련합니다.
+          </li>
+        </ul>
+      </section>
+
+      <!-- 섹션 2: 채용제도 개선 내용 -->
+      <section class="policy-section" aria-labelledby="section2-title">
+        <div class="section-header">
+          <span class="section-tag">SECTION 02 · 채용제도 개선</span>
+          <h2 id="section2-title">② 수험생 부담 완화 및 우수 인재 채용 확대</h2>
+          <p class="section-desc">시대 흐름에 맞춘 지방공무원 공채 및 경력경쟁 채용 제도 개편</p>
+        </div>
+        <ul class="policy-list">
+          <li>
+            <strong>8급 공채 한국사 과목 대체</strong>
+            수험생 부담을 덜고 채용시험 간 호환성을 높이기 위해 <span class="highlight-text">2027년부터</span> 8급 공채 한국사 과목을 9급과 동일하게 <span class="highlight-text">‘한국사능력검정시험(3급 이상)’</span>으로 대체합니다.
+          </li>
+          <li>
+            <strong>경력 단축 및 추천채용 직급 확대</strong>
+            최신 경력 반영이 중요한 특정 분야 경채시험의 필요 경력을 <span class="highlight-text">1년 범위 내 단축</span>할 수 있는 근거를 마련하고, 우수 인재 추천채용제 대상 직급을 현행 8급 이하에서 <span class="highlight-text">7급까지 확대</span>합니다.
+          </li>
+          <li>
+            <strong>취약 청년 공직 진출 지원 강화</strong>
+            9급 공채 저소득층 구분모집 대상에 <span class="highlight-text">‘자립준비청년’</span>과 <span class="highlight-text">‘보호기간 연장청년’</span>을 신규 추가하고, 기초생활수급자·한부모가족 지원 대상자의 자격 유지 기간을 기존 2년 이상에서 <span class="highlight-text">1년으로 완화</span>합니다.
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- 장관 인용구 (<blockquote>) -->
+    <section class="quote-section" aria-label="행정안전부 장관 말씀">
+      <blockquote>
+        “이번 조치는 프로젝트 기반 인사교류를 통해 대규모 국책사업 등에 참여하는 공무원에게 파격적인 인센티브를 부여해 보다 성공적인 사업 추진을 돕기 위한 것입니다. 앞으로도 공직사회의 개방성을 확대하고 활력을 제고할 수 있도록 지방인사제도를 적극적으로 개선해 나가겠습니다.”
+      </blockquote>
+      <div class="quote-author">— 윤호중 행정안전부 장관</div>
+    </section>
+
+    <!-- 시행 일정 및 의견 제출 안내 -->
+    <section class="schedule-card" id="schedule-section" aria-labelledby="schedule-heading">
+      <div>
+        <h2 class="schedule-title" id="schedule-heading">입법예고 및 향후 추진 일정</h2>
+        <p class="schedule-text">
+          입법예고 기간 동안 국민 누구나 <strong>행정안전부 누리집</strong> 또는 <strong>대한민국 전자관보</strong>를 통해 개정안에 대한 의견을 자유롭게 제출할 수 있습니다.
+        </p>
+      </div>
+      <div class="schedule-steps">
+        <div class="step-item">
+          <span class="step-label">입법예고 및 의견제출</span>
+          <span class="step-date">2026. 5. 11. ~ 6. 10.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-label">규제·법제처 심사</span>
+          <span class="step-date">예고 종료 후 순차 진행</span>
+        </div>
+        <div class="step-item">
+          <span class="step-label">공포 및 시행 예정</span>
+          <span class="step-date">2026년 하반기 중</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 담당자 정보 -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong>행정안전부 지방인사제도과</strong> | 공무원 인사교류 활성화 및 채용제도 개선 입법예고 안내</div>
+      <div>담당자 : 김정민 (☎ 044-205-3347)</div>
+    </div>
+  </footer>
+
+</body>
+</html>
